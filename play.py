@@ -4,8 +4,7 @@ from domain.battle import run_special_round,total_party_damage
 from domain.exceptions import QuestForgeError,InventoryEmptyError
 from domain.inventory import inventory
 from domain.items import HealthPotion
-
-
+from patterns.creational import CharacterFactory,EnemyBuilder
 
 # if __name__ == "__main__":
 #     # hero = Character("Aria",100,15)
@@ -100,11 +99,24 @@ if __name__ == "__main__":
             warrior.special_ability(dummy)
             
             print("---------------------------------------------------------------------------")        
-    # Replace the `for member1 in party:` loop with just this:
+                 # Replace the `for member1 in party:` loop with just this:
             total_party_damage(party, dummy)
             print(f"total Dummy HP : {dummy.health}\n")
             
             
+            # Using Factory
+        player = CharacterFactory.create("mage", "Sylla")
+            
+# Using Builder
+boss = (EnemyBuilder("Dragon")
+        .with_health(500)
+        .with_attack(50)
+        .with_loot(HealthPotion())
+        .build())
+
+
+print(f"Created {player.name} (HP: {player.health})")
+print(f"Created {boss.name} (HP: {boss.health})")
 
             
 
