@@ -22,7 +22,7 @@ class Character(ABC):
     def describe(self)->str:
         return f"{self.name} has {self.health} Hp and {self.attack_power}ATK"
     
-    def heal_amount(self,amount:int)->None:
+    def heal(self,amount:int)->None:
             if amount < 0 :
                 raise ValueError("heal amount cannt be negative value")
             self._health = min(self.__max_health,self._health+amount)
@@ -31,9 +31,9 @@ class Character(ABC):
     def attack(self,target:"Character")->None:
         target._health -= self.attack_power
         if not self.is_alive:
-            return
+            raise DeadCharacterError(f"{self.name} is dead cannot act")
         target.take_damage(self.attack_power)
-        print(f"{self.name} attacks {target.name} for {self.attack_power} damage!")
+        
   
 
     def take_damage(self,amount:int)->None:
@@ -47,14 +47,6 @@ class Character(ABC):
     def special_ability(self,target:"Character")->None:
          """Every concrete Character MUST define its own special move."""
          raise NotImplementedError
-
-
-
-
-    def attack(self,target:"Character")->None:
-        if not self.is_alive:
-            raise DeadCharacterError(f"{self.name} is dead cannot act")
-        target.take_damage(self.attack_power)
 
     # Add this inside the Character.__init__ method:
     # self.inventory = Inventory()

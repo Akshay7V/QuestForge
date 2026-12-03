@@ -34,3 +34,15 @@ python main.py
 - [x] **Initialization:** Repository setup and base directory structure
 - [ ] **Phase 1:** Core domain models and basic turn loop
 - [ ] **Subsequent Phases:** Progressive integration of OOP principles and design patterns
+
+
+
+# QuestForge — SOLID Principles
+
+How the five **SOLID** principles are used in this project:
+
+- **S — Single Responsibility:** `domain/` handles only game rules (no `print()`), while `play.py` handles screen output (`print()`).
+- **O — Open/Closed:** New characters (`Rogue`) and gear (`Armor`) can be added without changing `battle.py` or `inventory.py`.
+- **L — Liskov Substitution:** Any subclass (`Warrior`, `Mage`, `Cleric`, `Rogue`) can safely replace `Character` in a party battle without breaking anything.
+- **I — Interface Segregation:** Items are split into `Usable` (potions) and `Equippable` (weapons/armor) so classes only implement methods they actually use.
+- **D — Dependency Inversion:** `battle.py` and `inventory.py` depend on abstract blueprints (`Character`, `Usable`), not specific classes (`Warrior`, `HealthPotion`).
