@@ -5,6 +5,7 @@ from domain.exceptions import QuestForgeError,InventoryEmptyError
 from domain.inventory import inventory
 from domain.items import HealthPotion
 from patterns.creational import CharacterFactory,EnemyBuilder
+from patterns.singleton import GameManager
 
 # if __name__ == "__main__":
 #     # hero = Character("Aria",100,15)
@@ -119,8 +120,15 @@ print(f"Created {player.name} (HP: {player.health})")
 print(f"Created {boss.name} (HP: {boss.health})")
 
             
-
-    
+manager1 = GameManager()
+manager1.difficulty = "medium"
+manager2 = GameManager()
+manager2.turn_count = 2
+print("ID 1:", id(manager1))
+print("ID 2:", id(manager2))
+print(f"manager1 dificulty:{manager1.difficulty}")
+print(f"Manager 2 start new game : {manager2.turn_count}") 
+print(f"Are they the same object? {manager1 is manager2}")
     
     
     
