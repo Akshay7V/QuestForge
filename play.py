@@ -6,7 +6,7 @@ from domain.inventory import inventory
 from domain.items import HealthPotion
 from patterns.creational import CharacterFactory,EnemyBuilder
 from patterns.singleton import GameManager
-
+from patterns.decorators import RageBuff ,PoisonDebuff
 # if __name__ == "__main__":
 #     # hero = Character("Aria",100,15)
     
@@ -132,7 +132,20 @@ print(f"Are they the same object? {manager1 is manager2}")
     
     
     
-    
+hero =Warrior("Bram")
+print(f"Base attack: {hero.attack_power}")
+
+# Wrap the hero in a RageBuff
+raging_hero = RageBuff(hero)
+print(f"Raging attack: {raging_hero.attack_power}")
+
+# Wrap the raging hero in a PoisonDebuff (Stacking!)
+poisoned_raging_hero = PoisonDebuff(raging_hero)
+print(f"Still raging attack: {poisoned_raging_hero.attack_power}")
+
+# Trigger the poison
+print(poisoned_raging_hero.tick())
+print(f"HP after poison: {poisoned_raging_hero.health}")
     
     
    
