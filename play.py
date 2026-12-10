@@ -7,6 +7,8 @@ from domain.items import HealthPotion
 from patterns.creational import CharacterFactory,EnemyBuilder
 from patterns.singleton import GameManager
 from patterns.decorators import RageBuff ,PoisonDebuff
+from patterns.facade import QuestForgeAPI
+from infra.save_adapter import SaveAdapter,JsonFileAdapter
 # if __name__ == "__main__":
 #     # hero = Character("Aria",100,15)
     
@@ -149,5 +151,22 @@ print(f"HP after poison: {poisoned_raging_hero.health}")
     
     
    
+warrior = Warrior("Bram")
+mage = Mage("Merlin")
+cleric = Cleric("Clara")
+party = [warrior, mage, cleric]
 
+warrior.take_damage(20)
+mage.take_damage(15)
+cleric.take_damage(10)
+
+for member in party:
+  print(f"Before save -> {member.name}: {member.health} HP")
+
+# 3. Save the party via your API/facade object
+adapter = JsonFileAdapter("save.json")
+api = QuestForgeAPI(adapter)
+api.manager.party = party
+api.save()
+print("Party saved successfully!")
     

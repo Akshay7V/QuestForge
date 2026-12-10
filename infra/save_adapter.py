@@ -7,16 +7,17 @@ class SaveAdapter(ABC):
         
             @abstractmethod
             def load(self)->dict:
+                pass
         
-                class JsonFileAdapter(SaveAdapter):
-                    def __init__(self,path:str= "save.json"):
+class JsonFileAdapter(SaveAdapter):
+        def __init__(self,path:str= "save.json"):
                         self.path = path
         
-                    def save(self,data:dict):
+        def save(self,data:dict):
                         with open(self.path,"w")as f:
                             json.dump(data, f,indent=2)
             
-                    def load(self)->dict:
+        def load(self)->dict:
                         with open(self.path)as f:
                             return json.load(f)
         
