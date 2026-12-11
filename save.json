@@ -1,23 +1,17 @@
 {
-  "turn_count": 2,
+  "turn_count": 0,
   "party": [
     {
       "type": "Warrior",
       "name": "Bram",
-      "health": 100,
+      "health": 120,
       "attack_power": 18
     },
     {
       "type": "Mage",
-      "name": "Merlin",
-      "health": 65,
+      "name": "Sylla",
+      "health": 0,
       "attack_power": 10
-    },
-    {
-      "type": "Cleric",
-      "name": "Clara",
-      "health": 70,
-      "attack_power": 12
     }
   ]
 }

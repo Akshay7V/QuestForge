@@ -10,8 +10,9 @@ class GameEvent:
 class Observer(ABC):
     @abstractmethod
     def on_event(self,event:GameEvent)->None:
+        pass
     
-        class EventBus:
+class EventBus:
             def __init__(self):
                 self._Observers:list[Observer]=[]  
                 
@@ -22,11 +23,11 @@ class Observer(ABC):
                 for obs in self._Observers:
                     obs.on_event(event)
                     
-        class CombatLogger(Observer):
+class CombatLogger(Observer):
             def on_event(self, event:GameEvent)->None:
                 print(f"[LOG] {event.type}: {event.payload}")
             
-        class AchivementTracker(Observer):
+class AchievementTracker(Observer):
             def __init__(self):
                 self.unlocked:set[str] = set()
                 

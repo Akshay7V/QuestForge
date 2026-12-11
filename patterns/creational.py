@@ -23,14 +23,16 @@ class EnemyBuilder:
      """Builder pattern for constructing complex enemies."""
      
      
-     def __init__(self,name:str):
+     def __init__(self,name:str = "Enemy"):
          # We use a generic Warrior class for enemies for now
          self._enemy = Warrior(name)
          
+     def with_name(self,name:str):
+         self._enemy.name = name
+         return self
+     
      def with_health(self,health:int)->"EnemyBuilder":
-        self._enemy._health = health  # Bypassing encapsulation just for creation
-                                      # In a stricter setup, you might pass these to the constructor at build()
-         
+        self._enemy._health = health  # Bypassing encapsulation just for creation   # In a stricter setup, you might pass these to the constructor at build()
         return self
     
     

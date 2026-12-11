@@ -9,18 +9,18 @@ class BattleState(Enum):
     VICTORY = auto()
     DEFEAT = auto()
     
-class BattleStateMacine:
+class BattleStateMachine:
     _TRANSITIONS = {
         BattleState.IDLE:{BattleState.PLAYER_TURN},
         BattleState.PLAYER_TURN:{BattleState.ENEMY_TURN},
         BattleState.ENEMY_TURN:{BattleState.RESOLUTION},
-        BattleState.RESOLUTION:{BattleState.VICTORY},
-        BattleState.VICTORY:{BattleState.DEFEAT},
+        BattleState.RESOLUTION: {BattleState.PLAYER_TURN, 
+        BattleState.VICTORY, BattleState.DEFEAT},
         BattleState.VICTORY:set(),
         BattleState.DEFEAT:set(),
         }
     
-    def __int__(self):
+    def __init__(self):
         self.state = BattleState.IDLE
         
     def transition(self,new_state:BattleState)->None:

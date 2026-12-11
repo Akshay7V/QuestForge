@@ -6,8 +6,9 @@ class Command(ABC):
     def execute(self)->None:
         @abstractmethod
         def undo(self)->None:
+            pass
 
-            class AttackCommand(Command):
+class AttackCommand(Command):
                 def __init__(self,attacker,target):
                     self.attacker = attacker
                     self.target = target
@@ -22,7 +23,7 @@ class Command(ABC):
 
 class CommandHistory:
     def __init__(self):
-        self.history.list[Command]=[]
+        self._history:list[Command]=[]
         
     def run(self,command:Command)->None:
         command.execute()
