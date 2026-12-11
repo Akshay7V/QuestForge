@@ -56,5 +56,5 @@
 
 ## Key Trade-offs & Alternatives Considered
 - **Singleton Choice:** We chose one Singleton (`GameManager`) to track global session state, avoiding passing a session object through every function, but deliberately avoided making `Character` or `Item` singletons to maintain testability.
-- **Composition vs Inheritance:** We used Composition for inventories and equipment to prevent class explosion (e.g.avoiding `WarriorWithFireSword`).
+- **Composition vs Inheritance:** We used Composition for inventories and equipment to prevent class explosion (e.g.avoiding      `WarriorWithFireSword`).
 - **Separation of UI:** The CLI is deliberately kept completely separate from the `domain/` logic. This architecture allows swapping the CLI for a graphical UI (Pygame or web) with zero changes to the underlying rules.
